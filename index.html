@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Stokku: Aplikasi Kasir Online Modern & Mudah untuk Bisnis Anda</title>
+    <meta name="description" content="Permudah pengelolaan penjualan, stok barang, dan laporan bisnis Anda dengan Stokku. Aplikasi kasir (POS) berbasis web yang simpel dan efisien.">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">
+            <img src="assets\images\stokku (2).png" alt="Logo Stokku" class="logo-img"></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#fitur">Fitur</a></li>
+                <li><a href="#harga">Harga</a></li>
+                <li><a href="#faq">Pertanyaan Umum</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+                <li><a href="http://localhost/rizmaaw/login.php" class="btn btn-login">Masuk</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+    <div class="container">
+        <!-- Wadah untuk Teks -->
+        <div class="hero-text">
+            <h1>Permudah Bisnis Anda dengan Aplikasi Kasir Stokku</h1>
+            <p class="subtitle">Catat setiap transaksi, kelola stok barang, dan pantau laporan penjualan di mana saja, kapan saja.</p>
+            <a href="/rizmaaw/register.php" class="btn btn-cta">Daftar Gratis Sekarang</a>
+        </div>
+        
+        <!-- Wadah untuk Gambar -->
+        <div class="hero-image">
+            <img src="assets\images\fitur_dashboard.png" alt="Tampilan Aplikasi Kasir Stokku">
+            <!-- PENTING: Ganti "assets/images/gambar-hero.png" dengan path gambar Anda -->
+        </div>
+    </div>
+</section>
+
+        <!-- =======================
+ BAGIAN FITUR (STRUKTUR BARU)
+======================== -->
+<section id="fitur" class="features">
+    <div class="container">
+        <h2 class="section-title">Fitur Unggulan yang Dirancang untuk Anda</h2>
+
+        <!-- FITUR 1: Manajemen Produk -->
+        <div class="feature-row">
+            <div class="feature-image-container">
+                <img src="assets\images\fitur_produk.png" alt="Fitur Manajemen Produk Stokku">
+            </div>
+            <div class="feature-text-container">
+                <h3>Manajemen Produk</h3>
+                <p>Atur data produk, stok, dan harga beli/jual dengan mudah. Anda bisa menambahkan produk baru, mengedit yang sudah ada, dan melihat sisa stok secara real-time.</p>
+            </div>
+        </div>
+
+        <!-- FITUR 2: Point of Sale (POS) -->
+        <div class="feature-row reverse">
+            <div class="feature-image-container">
+                <img src="assets\images\fitur_pos.png" alt="Fitur Point of Sale (POS) Stokku">
+            </div>
+            <div class="feature-text-container">
+                <h3>Point of Sale (POS) Cepat & Intuitif</h3>
+                <p>Sistem kasir yang dirancang untuk kecepatan. Lakukan transaksi, cetak struk, dan layani pelanggan lebih cepat tanpa hambatan.</p>
+            </div>
+        </div>
+
+        <!-- FITUR 3: Laporan Analitik -->
+        <div class="feature-row">
+            <div class="feature-image-container">
+                <img src="assets\images\fitur_laporan.png" alt="Fitur Laporan Analitik Stokku">
+            </div>
+            <div class="feature-text-container">
+                <h3>Laporan Analitik</h3>
+                <p>Dapatkan laporan laba-rugi dan penjualan harian hingga tahunan secara otomatis. Pahami performa bisnis Anda untuk mengambil keputusan yang lebih baik.</p>
+            </div>
+        </div>
+        
+        <!-- FITUR 4: inventory -->
+        <div class="feature-row reverse">
+            <div class="feature-image-container">
+                <img src="assets\images\fitur_inventory.png" alt="Fitur inventory Stokku">
+            </div>
+            <div class="feature-text-container">
+                <h3>Inventory</h3>
+                <p>Lacak jumlah stok barang Anda secara real-time. Stok akan berkurang otomatis setiap ada penjualan, dan Anda akan mendapatkan notifikasi saat waktunya memesan ulang.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="harga" class="pricing">
+            <div class="container">
+                <h2>Pilih Paket yang Sesuai untuk Anda</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Gratis</h3>
+                        <p class="price">Rp 0 <span>/ selamanya</span></p>
+                        <ul>
+                            <li>✔ Manajemen Produk</li>
+                            <li>✔ Sistem POS</li>
+                            <li>✔ Laporan Penjualan</li>
+                            <li>- Manajemen User</li>
+                        </ul>
+                        <a href="/rizmaaw/register.php" class="btn btn-secondary">Pilih Paket</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <h3>Pro</h3>
+                        <p class="price">Hubungi Kami</p>
+                        <ul>
+                            <li>✔ Semua fitur paket Gratis</li>
+                            <li>✔ Manajemen User</li>
+                            <li>✔ Ekspor Laporan (PDF/Excel)</li>
+                            <li>✔ Dukungan Prioritas</li>
+                        </ul>
+                        <a href="#kontak" class="btn btn-cta">Hubungi Kami</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================
+             BAGIAN TESTIMONIAL (BARU)
+        ======================== -->
+        <section id="testimonial" class="testimonials">
+            <div class="container">
+                <h2>Apa Kata Mereka yang Telah Menggunakan Stokku</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"Aplikasi Stokku benar-benar mengubah cara saya mengelola warung. Semuanya jadi tercatat rapi dan saya bisa cek laporan di mana saja. Sangat membantu!"</p>
+                        <div class="author">- Budi, Pemilik Warung Sejahtera</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Sebagai pemilik coffee shop, kecepatan adalah kunci. Sistem POS dari Stokku sangat cepat dan mudah digunakan oleh barista saya. Rekomendasi banget!"</p>
+                        <div class="author">- Citra, Founder Kopi Senja</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================
+             BAGIAN FAQ (BARU)
+        ======================== -->
+        <section id="faq" class="faq">
+            <div class="container">
+                <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <div class="faq-container">
+                    <details>
+                        <summary>Apakah aplikasi ini benar-benar gratis?</summary>
+                        <p>Ya, paket dasar kami gratis selamanya untuk membantu para pelaku UMKM memulai digitalisasi bisnis mereka tanpa biaya di awal.</p>
+                    </details>
+                    <details>
+                        <summary>Apakah data saya aman?</summary>
+                        <p>Tentu saja. Kami sangat memprioritaskan keamanan data. Seluruh data Anda disimpan di server yang aman dan dienkripsi.</p>
+                    </details>
+                    <details>
+                        <summary>Bisakah saya mengaksesnya dari HP?</summary>
+                        <p>Bisa. Karena ini adalah aplikasi berbasis website, Anda bisa mengaksesnya dari browser di perangkat apa pun, termasuk HP, tablet, dan laptop, selama terhubung ke internet.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================
+             BAGIAN CTA BANNER (BARU)
+        ======================== -->
+        <section class="cta-banner">
+            <div class="container">
+                <h2>Siap Meningkatkan Efisiensi Bisnis Anda?</h2>
+                <p>Bergabunglah dengan ratusan bisnis lain yang telah bertransformasi bersama Stokku.</p>
+                <a href="/rizmaaw/register.php" class="btn btn-cta-alt">Coba Gratis Sekarang Juga</a>
+            </div>
+        </section>
+
+
+       <!-- =======================
+     BAGIAN KONTAK (STRUKTUR BARU)
+======================== -->
+<section id="kontak" class="contact">
+    <div class="container">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <p class="section-subtitle">Punya pertanyaan atau butuh penawaran khusus? Jangan ragu untuk menghubungi kami.</p>
+
+        <div class="contact-wrapper">
+            <!-- Kolom Kiri: Informasi Kontak -->
+            <div class="contact-info">
+                <h3>Informasi Kontak</h3>
+                <p>Kami siap membantu Anda dari hari Senin hingga Jumat, pukul 09:00 - 17:00.</p>
+                
+                <ul class="contact-details">
+                    <li>
+                        <i class="icon-phone"></i> <!-- Ikon Telepon -->
+                        <span>Telepon:</span>
+                        <a href="tel:+6281234567890">+62 812-3456-7890</a>
+                    </li>
+                    <li>
+                        <i class="icon-email"></i> <!-- Ikon Email -->
+                        <span>Email:</span>
+                        <a href="mailto:info@stokku.com">info@stokku.com</a>
+                    </li>
+                    <li>
+                        <i class="icon-location"></i> <!-- Ikon Lokasi -->
+                        <span>Alamat:</span>
+                        <p>Jalan Digital No. 123, Kota Teknologi, Indonesia</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Kolom Kanan: Peta Google Maps -->
+            <div class="contact-map">
+                <!-- PASTE KODE IFRAME DARI GOOGLE MAPS DI SINI -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.576891392398!2d106.82458407475258!3d-6.187477993800001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f42369007f31%3A0x8618a251f4645214!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1675253894225!5m2!1sid!2sid" 
+                    width="600" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Stokku. Aplikasi kasir pintar.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
