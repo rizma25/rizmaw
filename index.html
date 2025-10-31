@@ -3,58 +3,811 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Stokku: Aplikasi Kasir Online Modern & Mudah untuk Bisnis Anda</title>
-    <meta name="description" content="Permudah pengelolaan penjualan, stok barang, dan laporan bisnis Anda dengan Stokku. Aplikasi kasir (POS) berbasis web yang simpel dan efisien.">
-    
-    <link rel="stylesheet" href="style.css">
+    <title>Aplikasi Kasir Modern - Kelola Bisnis Anda dengan Mudah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon hamburger -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff; /* Biru utama yang lebih cerah */
+            --secondary-color: #343a40; /* Abu gelap untuk kontras */
+            --light-bg: #f4f7f6; /* Latar belakang terang */
+            --dark-text: #333;
+            --light-text: #fff;
+            --hover-color: #0056b3; /* Biru hover */
+            --light-blue-accent: #e0f2f7; /* Biru muda sangat terang */
+            --text-blue: #007bff; /* Biru teks untuk aksen */
+            --card-bg: #ffffff; /* Latar belakang card putih */
+            --shadow-light: rgba(0,0,0,0.08);
+            --shadow-dark: rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Utility classes */
+        .text-center {
+            text-align: center;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--card-bg);
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo-img {
+            max-height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        /* Navigasi Utama (desktop) */
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-links li {
+            margin: 0;
+        }
+        .nav-links a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 8px 0;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        .btn-login {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+            display: inline-block;
+        }
+        .btn-login:hover {
+            background-color: var(--hover-color);
+            transform: translateY(-1px);
+        }
+
+        /* Hamburger menu for mobile */
+        .hamburger {
+            display: none; /* Sembunyikan di desktop */
+            font-size: 1.8em;
+            cursor: pointer;
+            color: var(--dark-text);
+            z-index: 1001;
+            margin-left: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 80px 20px;
+            display: flex;
+            align-items: center;
+            min-height: 60vh;
+            overflow: hidden;
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .hero h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.1em;
+            max-width: 900px;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .btn-primary {
+            background-color: var(--light-text);
+            color: var(--primary-color);
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.15em;
+            transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.3);
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: var(--light-blue-accent);
+            color: var(--hover-color);
+            transform: translateY(-2px);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.8em;
+            margin-bottom: 60px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-top: 20px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        /* Feature Row (Zig-zag) */
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px; /* Jarak antar setiap zig-zag item */
+            text-align: left;
+            flex-wrap: wrap; /* Izinkan wrap pada layar kecil */
+        }
+        .feature-row:last-child {
+            margin-bottom: 0;
+        }
+        .feature-row .feature-image-container {
+            flex: 1;
+            min-width: 300px; /* Lebar minimum untuk gambar */
+            max-width: 50%; /* Batasi lebar gambar */
+            text-align: center; /* Pastikan gambar di tengah jika flex item lebih besar */
+        }
+        .feature-row .feature-image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+        }
+        .feature-row .feature-text-container {
+            flex: 1;
+            min-width: 300px; /* Lebar minimum untuk konten */
+            max-width: 50%; /* Batasi lebar konten */
+        }
+        .feature-row h3 { /* Menggunakan h3 untuk judul fitur */
+            font-size: 2.2em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .feature-row p {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Order for zig-zag (reverse for even/specific rows) */
+        .feature-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Ubah minmax agar lebih kecil */
+            gap: 30px; /* Kurangi jarak antar kartu */
+            margin-top: 40px;
+            max-width: 900px; /* Batasi lebar maksimum grid */
+            margin-left: auto; /* Tengah grid */
+            margin-right: auto; /* Tengah grid */
+        }
+        .pricing-card {
+            background-color: var(--card-bg);
+            padding: 30px; /* Kurangi padding */
+            border-radius: 10px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px var(--shadow-dark);
+        }
+        .pricing-card h4 {
+            font-size: 1.8em; /* Kurangi ukuran font judul */
+            color: var(--secondary-color);
+            margin-bottom: 15px; /* Kurangi margin bawah */
+        }
+        .pricing-card .price {
+            font-size: 2.5em; /* Kurangi ukuran font harga */
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px; /* Kurangi margin bawah */
+        }
+        .pricing-card .price span {
+            font-size: 0.5em;
+            font-weight: 400;
+            color: #777;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0; /* Kurangi margin daftar */
+            text-align: left;
+        }
+        .pricing-card ul li {
+            margin-bottom: 12px; /* Kurangi margin item daftar */
+            color: #555;
+            font-size: 1em; /* Kurangi ukuran font item daftar */
+            position: relative;
+            padding-left: 25px;
+        }
+        .pricing-card ul li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+        .pricing-card .btn-primary {
+            display: block;
+            margin-top: auto;
+            padding: 10px 20px; /* Kurangi padding tombol */
+            font-size: 0.95em; /* Kurangi ukuran font tombol */
+            border-radius: 5px;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+        }
+        .pricing-card .btn-primary:hover {
+            background-color: var(--hover-color);
+            transform: translateY(-1px);
+        }
+        .pricing-card.featured {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            transform: scale(1.03); /* Tetap sedikit membesar untuk fitur */
+            box-shadow: 0 15px 30px var(--shadow-dark);
+        }
+        .pricing-card.featured h4,
+        .pricing-card.featured .price,
+        .pricing-card.featured .price span,
+        .pricing-card.featured ul li {
+            color: var(--light-text);
+        }
+        .pricing-card.featured ul li::before {
+            color: var(--light-text);
+        }
+        .pricing-card.featured .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            box-shadow: 0 2px 5px rgba(52, 58, 64, 0.2);
+        }
+        .pricing-card.featured .btn-primary:hover {
+            background-color: #495057;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr; /* Satu kolom di mobile */
+                max-width: 400px; /* Batasi lebar agar tidak terlalu besar di mobile */
+            }
+            .pricing-card {
+                padding: 25px;
+            }
+            .pricing-card h4 {
+                font-size: 1.6em;
+            }
+            .pricing-card .price {
+                font-size: 2.2em;
+            }
+            .pricing-card ul li {
+                font-size: 0.95em;
+            }
+            .pricing-card .btn-primary {
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pricing-grid {
+                gap: 20px;
+                max-width: 300px; /* Lebih kecil lagi untuk layar sangat kecil */
+            }
+            .pricing-card {
+                padding: 20px;
+            }
+            .pricing-card h4 {
+                font-size: 1.4em;
+            }
+            .pricing-card .price {
+                font-size: 1.8em;
+            }
+            .pricing-card ul li {
+                font-size: 0.85em;
+            }
+            .pricing-card .btn-primary {
+                padding: 8px 15px;
+                font-size: 0.8em;
+            }
+        }
+
+
+        /* Call to Action Section */
+        .call-to-action {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .call-to-action::before, .call-to-action::after {
+            content: '';
+            position: absolute;
+            background-color: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .call-to-action::before {
+            top: -50px; left: -50px;
+            width: 150px; height: 150px;
+        }
+        .call-to-action::after {
+            bottom: -70px; right: -70px;
+            width: 180px; height: 180px;
+        }
+        .call-to-action .content {
+            position: relative;
+            z-index: 1;
+        }
+        .call-to-action h3 {
+            font-size: 3em;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .call-to-action p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            font-weight: 400;
+        }
+        .call-to-action .btn-primary {
+             background-color: var(--secondary-color);
+             color: var(--light-text);
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .call-to-action .btn-primary:hover {
+             background-color: #495057;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background-color: var(--card-bg);
+            text-align: center;
+        }
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            align-items: center; /* Memusatkan konten di dalam */
+        }
+        .contact-map {
+            width: 100%;
+            max-width: 900px; /* Batasi lebar maksimum peta */
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            margin-bottom: 30px;
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+        .contact-info {
+            text-align: left;
+            padding: 30px; /* Tingkatkan padding */
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 100%; /* Ambil lebar penuh container */
+            max-width: 600px; /* Batasi lebar maksimum info kontak */
+            margin: 0 auto; /* Tengah secara horizontal */
+        }
+        .contact-info p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .contact-info ul li {
+            font-size: 1.05em;
+            color: var(--dark-text);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .contact-info ul li i {
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+        .contact-info .btn-primary {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+        }
+        .contact-info .btn-primary:hover {
+            background-color: var(--hover-color);
+        }
+
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95em;
+        }
+        .footer p {
+            margin: 0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5em;
+            }
+            .hero p {
+                font-size: 1em;
+            }
+            .section-title {
+                font-size: 2.5em;
+            }
+            .feature-row h3 {
+                font-size: 1.8em;
+            }
+            .feature-row p {
+                font-size: 1em;
+            }
+            .pricing-card h4 {
+                font-size: 1.8em;
+            }
+            .pricing-card .price {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                right: -250px;
+                width: 250px;
+                height: 100vh;
+                background-color: var(--card-bg);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                padding: 70px 20px 20px;
+                transition: right 0.3s ease-in-out;
+                z-index: 999;
+                align-items: flex-start;
+            }
+
+            .nav-links.active {
+                right: 0;
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+                width: 100%;
+            }
+            .nav-links a {
+                color: var(--dark-text);
+                font-size: 1em;
+                padding: 8px 0;
+                display: block;
+                width: 100%;
+            }
+            .nav-links a:hover {
+                color: var(--primary-color);
+            }
+            .btn-login {
+                margin: 15px 0;
+                width: 100%;
+                text-align: center;
+                padding: 10px 20px;
+                font-size: 0.95em;
+                display: block;
+            }
+
+            .navbar .container {
+                padding: 0 15px;
+            }
+            .logo-img {
+                max-height: 38px;
+            }
+
+            .hero {
+                padding: 50px 15px;
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content {
+                margin-bottom: 30px;
+            }
+            .hero h2 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+            .hero p {
+                font-size: 0.95em;
+                margin-bottom: 25px;
+            }
+            .btn-primary {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+            .section-title {
+                font-size: 2em;
+                margin-bottom: 40px;
+            }
+            /* Mobile adjustment for feature-row (stack vertically) */
+            .feature-row, .feature-row.reverse {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: 60px;
+            }
+            .feature-row .feature-image-container,
+            .feature-row .feature-text-container {
+                max-width: 100%; /* Ambil lebar penuh di mobile */
+            }
+            .feature-row .feature-image-container img {
+                margin-top: 30px; /* Tambahkan jarak di mobile */
+            }
+            .feature-row h3 {
+                font-size: 1.7em;
+            }
+            .feature-row p {
+                font-size: 0.95em;
+            }
+
+            .pricing-grid {
+                gap: 30px;
+            }
+            .pricing-card {
+                padding: 30px;
+            }
+            .pricing-card h4 {
+                font-size: 1.5em;
+            }
+            .pricing-card .price {
+                font-size: 2.2em;
+            }
+
+            /* Responsive for Contact Section */
+            .contact-map {
+                margin-bottom: 20px;
+            }
+            .contact-map iframe {
+                height: 300px;
+            }
+            .contact-info {
+                padding: 20px;
+                text-align: center; /* Pusatkan teks di mobile */
+            }
+            .contact-info ul {
+                text-align: center; /* Pusatkan daftar di mobile */
+                padding-left: 0; /* Hapus padding kiri */
+            }
+            .contact-info ul li {
+                justify-content: center; /* Pusatkan ikon dan teks di mobile */
+                font-size: 0.95em;
+            }
+            .contact-info ul li i {
+                margin-right: 10px; /* Sesuaikan margin ikon */
+            }
+
+            .call-to-action h3 {
+                font-size: 2.2em;
+            }
+            .call-to-action p {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar .container {
+                padding: 0 10px;
+            }
+            .logo-img {
+                max-height: 32px;
+            }
+            .hamburger {
+                font-size: 1.4em;
+                margin-left: 10px;
+            }
+            .nav-links {
+                width: 220px;
+                padding: 60px 15px 15px;
+            }
+            .hero {
+                padding: 40px 15px;
+            }
+            .hero h2 {
+                font-size: 1.7em;
+            }
+            .hero p {
+                font-size: 0.9em;
+            }
+            .btn-primary {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            .section-title {
+                font-size: 1.8em;
+                margin-bottom: 30px;
+            }
+            .feature-row {
+                margin-bottom: 40px; /* Kurangi jarak antar fitur di layar sangat kecil */
+            }
+            .feature-row h3 {
+                font-size: 1.4em;
+            }
+            .feature-row p {
+                font-size: 0.9em;
+            }
+            .pricing-card {
+                padding: 25px;
+            }
+            .pricing-card h4 {
+                font-size: 1.4em;
+            }
+            .pricing-card .price {
+                font-size: 2em;
+            }
+            /* Responsive for Contact Section (Small screens) */
+            .contact-map iframe {
+                height: 250px;
+            }
+            .contact-info {
+                padding: 15px;
+            }
+            .contact-info ul li {
+                font-size: 0.9em;
+            }
+            .call-to-action h3 {
+                font-size: 1.8em;
+            }
+            .call-to-action p {
+                font-size: 0.9em;
+            }
+            .footer {
+                padding: 30px 15px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <header>
-        <nav class="container">
+    <div class="navbar">
+        <div class="container">
             <a href="#home" class="logo">
-            <img src="assets\images\stokku (2).png" alt="Logo Stokku" class="logo-img"></a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#fitur">Fitur</a></li>
-                <li><a href="#harga">Harga</a></li>
-                <li><a href="#faq">Pertanyaan Umum</a></li>
-                <li><a href="#kontak">Kontak</a></li>
-                <li><a href="http://localhost/rizmaaw/login.php" class="btn btn-login">Masuk</a></li>
+                <img src="assets\images\stokku (2).png" alt="Logo Stokku" class="logo-img">
+            </a>
+            <div class="hamburger" id="hamburger-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#pricing">Harga</a></li>
+                <li><a href="#contact">Kontak</a></li>
+                <li><a href="http://localhost/rizmaaw/index.php" class="btn-login">Masuk</a></li>
             </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section id="home" class="hero">
-    <div class="container">
-        <!-- Wadah untuk Teks -->
-        <div class="hero-text">
-            <h1>Permudah Bisnis Anda dengan Aplikasi Kasir Stokku</h1>
-            <p class="subtitle">Catat setiap transaksi, kelola stok barang, dan pantau laporan penjualan di mana saja, kapan saja.</p>
-            <a href="/rizmaaw/register.php" class="btn btn-cta">Daftar Gratis Sekarang</a>
-        </div>
-        
-        <!-- Wadah untuk Gambar -->
-        <div class="hero-image">
-            <img src="assets\images\fitur_dashboard.png" alt="Tampilan Aplikasi Kasir Stokku">
-            <!-- PENTING: Ganti "assets/images/gambar-hero.png" dengan path gambar Anda -->
         </div>
     </div>
-</section>
 
-        <!-- =======================
- BAGIAN FITUR (STRUKTUR BARU)
-======================== -->
-<section id="fitur" class="features">
-    <div class="container">
-        <h2 class="section-title">Fitur Unggulan yang Dirancang untuk Anda</h2>
+    <div class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Permudah Bisnis Anda dengan Aplikasi Kasir Stokku</h2>
+                <p>Aplikasi kasir inovatif kami dirancang untuk menyederhanakan setiap aspek operasional toko Anda. Mulai dari transaksi penjualan, manajemen stok, hingga laporan keuangan, semuanya dalam satu platform yang intuitif.</p>
+                <a href="register.php" class="btn-primary">Daftar Sekarang</a>
+            </div>
+            <div class="hero-image">
+            <img src="assets/images/dashboard.png" alt="Tampilan Aplikasi Kasir Stokku">
+            <!-- PENTING: Ganti "assets/images/gambar-hero.png" dengan path gambar Anda -->
+        </div>
+        </div>
+    </div>
 
-        <!-- FITUR 1: Manajemen Produk -->
+    <div class="features" id="features">
+        <div class="container">
+            <h3 class="section-title text-center">Fitur Unggulan Kami</h3>
+
+            <!-- FITUR 1: Manajemen Produk -->
         <div class="feature-row">
             <div class="feature-image-container">
-                <img src="assets\images\fitur_produk.png" alt="Fitur Manajemen Produk Stokku">
+                <img src="assets/images/produk.png" alt="Fitur Manajemen Produk Stokku">
             </div>
             <div class="feature-text-container">
                 <h3>Manajemen Produk</h3>
@@ -62,10 +815,10 @@
             </div>
         </div>
 
-        <!-- FITUR 2: Point of Sale (POS) -->
+            <!-- FITUR 2: Point of Sale (POS) -->
         <div class="feature-row reverse">
             <div class="feature-image-container">
-                <img src="assets\images\fitur_pos.png" alt="Fitur Point of Sale (POS) Stokku">
+                <img src="assets/images/pos.png" alt="Fitur Point of Sale (POS) Stokku">
             </div>
             <div class="feature-text-container">
                 <h3>Point of Sale (POS) Cepat & Intuitif</h3>
@@ -73,7 +826,7 @@
             </div>
         </div>
 
-        <!-- FITUR 3: Laporan Analitik -->
+            <!-- FITUR 3: Laporan Analitik -->
         <div class="feature-row">
             <div class="feature-image-container">
                 <img src="assets\images\fitur_laporan.png" alt="Fitur Laporan Analitik Stokku">
@@ -84,159 +837,105 @@
             </div>
         </div>
         
-        <!-- FITUR 4: inventory -->
-        <div class="feature-row reverse">
-            <div class="feature-image-container">
-                <img src="assets\images\fitur_inventory.png" alt="Fitur inventory Stokku">
-            </div>
-            <div class="feature-text-container">
-                <h3>Inventory</h3>
-                <p>Lacak jumlah stok barang Anda secara real-time. Stok akan berkurang otomatis setiap ada penjualan, dan Anda akan mendapatkan notifikasi saat waktunya memesan ulang.</p>
+        </div>
+    </div>
+
+    <div class="pricing" id="pricing">
+        <div class="container">
+            <h3 class="section-title text-center">Pilih Paket yang Tepat untuk Bisnis Anda</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Paket Starter</h4>
+                    <p class="price">Rp 99.000 <span>/ bulan</span></p>
+                    <ul>
+                        <li>1 Pengguna</li>
+                        <li>1 Outlet</li>
+                        <li>Manajemen Stok Dasar</li>
+                        <li>Laporan Penjualan Harian</li>
+                        <li>Dukungan Email</li>
+                    </ul>
+                    <a href="register.php" class="btn-primary">Pilih Paket</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h4>Paket Bisnis</h4>
+                    <p class="price">Rp 199.000 <span>/ bulan</span></p>
+                    <ul>
+                        <li>Hingga 5 Pengguna</li>
+                        <li>Hingga 3 Outlet</li>
+                        <li>Manajemen Stok Lanjut</li>
+                        <li>Laporan Lengkap (Harian, Mingguan, Bulanan)</li>
+                        <li>Dukungan Prioritas</li>
+                        <li>Integrasi API Dasar</li>
+                    </ul>
+                    <a href="register.php" class="btn-primary">Pilih Paket</a>
+                </div>
             </div>
         </div>
     </div>
-</section>
 
-        <section id="harga" class="pricing">
-            <div class="container">
-                <h2>Pilih Paket yang Sesuai untuk Anda</h2>
-                <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <h3>Gratis</h3>
-                        <p class="price">Rp 0 <span>/ selamanya</span></p>
-                        <ul>
-                            <li>✔ Manajemen Produk</li>
-                            <li>✔ Sistem POS</li>
-                            <li>✔ Laporan Penjualan</li>
-                            <li>- Manajemen User</li>
-                        </ul>
-                        <a href="/rizmaaw/register.php" class="btn btn-secondary">Pilih Paket</a>
-                    </div>
-                    <div class="pricing-card featured">
-                        <h3>Pro</h3>
-                        <p class="price">Hubungi Kami</p>
-                        <ul>
-                            <li>✔ Semua fitur paket Gratis</li>
-                            <li>✔ Manajemen User</li>
-                            <li>✔ Ekspor Laporan (PDF/Excel)</li>
-                            <li>✔ Dukungan Prioritas</li>
-                        </ul>
-                        <a href="#kontak" class="btn btn-cta">Hubungi Kami</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <div class="contact-section" id="contact">
+        <div class="container contact-content">
+            <h3 class="section-title text-center">Hubungi Kami</h3>
+            <p class="text-center">Ada pertanyaan lebih lanjut atau butuh bantuan? Jangan ragu untuk menghubungi tim kami!</p>
 
-        <!-- =======================
-             BAGIAN TESTIMONIAL (BARU)
-        ======================== -->
-        <section id="testimonial" class="testimonials">
-            <div class="container">
-                <h2>Apa Kata Mereka yang Telah Menggunakan Stokku</h2>
-                <div class="testimonial-grid">
-                    <div class="testimonial-card">
-                        <p>"Aplikasi Stokku benar-benar mengubah cara saya mengelola warung. Semuanya jadi tercatat rapi dan saya bisa cek laporan di mana saja. Sangat membantu!"</p>
-                        <div class="author">- Budi, Pemilik Warung Sejahtera</div>
-                    </div>
-                    <div class="testimonial-card">
-                        <p>"Sebagai pemilik coffee shop, kecepatan adalah kunci. Sistem POS dari Stokku sangat cepat dan mudah digunakan oleh barista saya. Rekomendasi banget!"</p>
-                        <div class="author">- Citra, Founder Kopi Senja</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =======================
-             BAGIAN FAQ (BARU)
-        ======================== -->
-        <section id="faq" class="faq">
-            <div class="container">
-                <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
-                <div class="faq-container">
-                    <details>
-                        <summary>Apakah aplikasi ini benar-benar gratis?</summary>
-                        <p>Ya, paket dasar kami gratis selamanya untuk membantu para pelaku UMKM memulai digitalisasi bisnis mereka tanpa biaya di awal.</p>
-                    </details>
-                    <details>
-                        <summary>Apakah data saya aman?</summary>
-                        <p>Tentu saja. Kami sangat memprioritaskan keamanan data. Seluruh data Anda disimpan di server yang aman dan dienkripsi.</p>
-                    </details>
-                    <details>
-                        <summary>Bisakah saya mengaksesnya dari HP?</summary>
-                        <p>Bisa. Karena ini adalah aplikasi berbasis website, Anda bisa mengaksesnya dari browser di perangkat apa pun, termasuk HP, tablet, dan laptop, selama terhubung ke internet.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- =======================
-             BAGIAN CTA BANNER (BARU)
-        ======================== -->
-        <section class="cta-banner">
-            <div class="container">
-                <h2>Siap Meningkatkan Efisiensi Bisnis Anda?</h2>
-                <p>Bergabunglah dengan ratusan bisnis lain yang telah bertransformasi bersama Stokku.</p>
-                <a href="/rizmaaw/register.php" class="btn btn-cta-alt">Coba Gratis Sekarang Juga</a>
-            </div>
-        </section>
-
-
-       <!-- =======================
-     BAGIAN KONTAK (STRUKTUR BARU)
-======================== -->
-<section id="kontak" class="contact">
-    <div class="container">
-        <h2 class="section-title">Hubungi Kami</h2>
-        <p class="section-subtitle">Punya pertanyaan atau butuh penawaran khusus? Jangan ragu untuk menghubungi kami.</p>
-
-        <div class="contact-wrapper">
-            <!-- Kolom Kiri: Informasi Kontak -->
-            <div class="contact-info">
-                <h3>Informasi Kontak</h3>
-                <p>Kami siap membantu Anda dari hari Senin hingga Jumat, pukul 09:00 - 17:00.</p>
-                
-                <ul class="contact-details">
-                    <li>
-                        <i class="icon-phone"></i> <!-- Ikon Telepon -->
-                        <span>Telepon:</span>
-                        <a href="tel:+6281234567890">+62 812-3456-7890</a>
-                    </li>
-                    <li>
-                        <i class="icon-email"></i> <!-- Ikon Email -->
-                        <span>Email:</span>
-                        <a href="mailto:info@stokku.com">info@stokku.com</a>
-                    </li>
-                    <li>
-                        <i class="icon-location"></i> <!-- Ikon Lokasi -->
-                        <span>Alamat:</span>
-                        <p>Jalan Digital No. 123, Kota Teknologi, Indonesia</p>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Kolom Kanan: Peta Google Maps -->
             <div class="contact-map">
-                <!-- PASTE KODE IFRAME DARI GOOGLE MAPS DI SINI -->
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.576891392398!2d106.82458407475258!3d-6.187477993800001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f42369007f31%3A0x8618a251f4645214!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1675253894225!5m2!1sid!2sid" 
-                    width="600" 
-                    height="450" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.576891392398!2d106.82458407475258!3d-6.187477993800001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f42369007f31%3A0x8618a251f4645214!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1675253894225!5m2!1sid!2sid"
+                    allowfullscreen=""
+                    loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade">
                 </iframe>
             </div>
+
+            <div class="contact-info">
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@aplikasikasir.com</li>
+                    <li><i class="fas fa-phone-alt"></i> +62 812-3456-7890</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Jl. Contoh No. 123, Kota Contoh, Indonesia</li>
+                </ul>
+            </div>
         </div>
     </div>
-</section>
-    </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Stokku. Aplikasi kasir pintar.</p>
+    <div class="call-to-action" id="cta-bottom">
+        <div class="container content">
+            <h3>Siap untuk Meningkatkan Efisiensi Bisnis Anda?</h3>
+            <p>Daftar sekarang dan rasakan kemudahan mengelola toko Anda dengan Aplikasi Kasir Modern kami. Tersedia uji coba gratis!</p>
+            <a href="register.php" class="btn-primary">Coba Gratis</a>
         </div>
-    </footer>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2025  Aplikasi Kasir Pintar.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger-menu');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                    }
+                });
+            });
+            
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>

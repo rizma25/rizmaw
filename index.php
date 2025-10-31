@@ -128,13 +128,22 @@ if ($other_total > 0) {
             --primary-blue: #4361ee; --light-grey-bg: #f7f8fc; --white: #ffffff;
             --dark-text: #343a40; --light-text: #8c909a; --border-color: #eef0f3;
             --success-green: #28a745; --logo-color: #ff6347; --sidebar-width: 250px;
+            --header-height-mobile: 60px;
         }
         *, *::before, *::after { box-sizing: border-box; }
         body { font-family: 'Poppins', sans-serif; background-color: var(--light-grey-bg); color: var(--dark-text); font-size: 14px; margin: 0; }
         .main-wrapper { display: flex; }
 
-        /* Anda bisa memindahkan CSS ini ke file .css terpisah agar lebih rapi */
-        .sidebar { width: var(--sidebar-width); background-color: var(--white); padding: 25px; height: 100vh; position: fixed; left: 0; top: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width); background-color: var(--white); padding: 25px;
+            height: 100vh; position: fixed; left: 0; top: 0; border-right: 1px solid var(--border-color);
+            display: flex; flex-direction: column; z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
         .sidebar-header { display: flex; align-items: center; margin-bottom: 40px; padding-left: 10px; text-decoration: none; }
         .sidebar-header .sidebar-logo { height: 30px; }
         .sidebar-menu-title { font-size: 12px; color: var(--light-text); text-transform: uppercase; font-weight: 500; margin: 20px 0 10px 10px; }
@@ -143,37 +152,165 @@ if ($other_total > 0) {
         .sidebar-nav li a { display: flex; align-items: center; padding: 12px 15px; color: var(--light-text); text-decoration: none; border-radius: 8px; margin-bottom: 5px; font-weight: 500; transition: all 0.2s ease; }
         .sidebar-nav li a i { margin-right: 15px; width: 20px; text-align: center; font-size: 16px; }
         .sidebar-nav li a.active, .sidebar-nav li a:hover { background-color: var(--primary-blue); color: var(--white); }
-        .sidebar-logout { margin-top: auto; } /* Mendorong logout ke bawah */
+        .sidebar-logout { margin-top: auto; }
 
-        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 30px; }
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-        .page-header h2 { font-size: 24px; font-weight: 600; }
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width));
+            padding: 30px; transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+        }
+        .main-content.expanded {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;
+            background-color: var(--white); padding: 15px 30px; border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .page-header h2 { font-size: 24px; font-weight: 600; margin: 0; }
         .header-icons { display: flex; align-items: center; gap: 25px; }
         .header-icons img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .header-icons i { cursor: pointer; color: var(--light-text); font-size: 18px; }
 
-        .widget-card { background-color: var(--white); padding: 25px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 30px; height: 100%;}
+        /* Toggle Button for Mobile */
+        .sidebar-toggle {
+            display: none; /* Hidden by default on desktop */
+            background-color: var(--primary-blue); color: var(--white);
+            border: none; padding: 10px 15px; border-radius: 8px;
+            cursor: pointer; font-size: 20px;
+            position: fixed; top: 15px; left: 15px; z-index: 1001;
+        }
+
+        /* Widget Cards */
+        .widget-card {
+            background-color: var(--white); padding: 25px; border-radius: 12px;
+            border: 1px solid var(--border-color); margin-bottom: 30px; height: 100%;
+            display: flex; flex-direction: column;
+        }
         .widget-card .card-title { font-size: 14px; font-weight: 500; color: var(--light-text); margin-bottom: 10px; }
         .widget-card .card-value { font-size: 28px; font-weight: 600; line-height: 1.2; }
 
         .summary-widget-text { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
         .summary-widget-text .card-value { font-size: 24px; }
 
-        .time-filters a { border: 1px solid var(--border-color); background: var(--white); border-radius: 6px; padding: 5px 15px; margin-left: 5px; font-weight: 500; cursor: pointer; text-decoration: none; color: var(--dark-text); }
+        .time-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+        .time-filters a {
+            border: 1px solid var(--border-color); background: var(--white); border-radius: 6px;
+            padding: 5px 10px; font-weight: 500; cursor: pointer; text-decoration: none;
+            color: var(--dark-text); font-size: 13px;
+        }
         .time-filters a.active { background-color: var(--primary-blue); color: var(--white); border-color: var(--primary-blue); }
-        .no-data-message { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--light-text); }
+        .no-data-message { display: flex; align-items: center; justify-content: center; flex-grow: 1; color: var(--light-text); }
 
-        .doughnut-chart-container { display: flex; align-items: center; justify-content: space-around; margin-top: 15px; }
-        .chart-canvas-wrapper { position: relative; height: 140px; width: 140px; }
+        .doughnut-chart-container { display: flex; align-items: center; justify-content: space-around; margin-top: 15px; flex-wrap: wrap; gap: 20px; }
+        .chart-canvas-wrapper { position: relative; height: 140px; width: 140px; min-width: 140px; }
         .chart-legend ul { list-style: none; padding: 0; margin: 0; }
-        .chart-legend li { display: flex; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 500; }
+        .chart-legend li { display: flex; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 500; }
         .chart-legend .legend-color-box { width: 12px; height: 12px; border-radius: 4px; margin-right: 10px; }
+
+        /* Flexbox for grid-like layout */
+        .dashboard-row { display: flex; flex-wrap: wrap; gap: 30px; margin-bottom: 30px; }
+        .col-12 { flex: 0 0 100%; }
+        .col-lg-5 { flex: 5; min-width: 300px; }
+        .col-lg-3 { flex: 3; min-width: 200px; }
+        .col-lg-4 { flex: 4; min-width: 250px; }
+
+
+        /* ==========================================================================
+           Media Queries for Responsiveness
+           ========================================================================== */
+
+        /* Tablet and Smaller Desktops */
+        @media (max-width: 992px) {
+            .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 20px; }
+            .page-header { padding: 15px 20px; margin-bottom: 20px; }
+            .page-header h2 { font-size: 20px; }
+            .widget-card { padding: 20px; margin-bottom: 20px; }
+            .widget-card .card-value { font-size: 24px; }
+            .summary-widget-text .card-value { font-size: 20px; }
+
+            .dashboard-row {
+                flex-direction: column; /* Stack columns on tablets */
+                gap: 20px;
+            }
+            .col-lg-5, .col-lg-3, .col-lg-4 {
+                flex: 0 0 100%; /* Take full width */
+                min-width: unset;
+            }
+        }
+
+        /* Mobile Devices */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%); /* Hide sidebar by default */
+                box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            }
+            .sidebar.active {
+                transform: translateX(0); /* Show sidebar when active */
+            }
+            .sidebar-toggle {
+                display: block; /* Show toggle button on mobile */
+            }
+            .main-content {
+                margin-left: 0; /* No margin on mobile */
+                width: 100%;
+                padding-top: calc(var(--header-height-mobile) + 20px); /* Add space for fixed header */
+            }
+            .page-header {
+                position: fixed; top: 0; left: 0; right: 0;
+                width: 100%; z-index: 999;
+                border-radius: 0; border: none;
+                padding: 10px 15px; margin-bottom: 0; /* Adjust padding and remove bottom margin */
+                height: var(--header-height-mobile);
+            }
+            .page-header h2 {
+                display: none; /* Hide page title on small screens, keep only icons */
+            }
+            .header-icons { gap: 15px; margin-left: auto; } /* Push icons to right */
+            .header-icons img { width: 35px; height: 35px; }
+
+            body { font-size: 13px; }
+            .widget-card { padding: 15px; margin-bottom: 15px; }
+            .widget-card .card-value { font-size: 22px; }
+            .summary-widget-text .card-value { font-size: 18px; }
+            .time-filters { justify-content: center; }
+            .time-filters a { padding: 5px 8px; font-size: 12px; }
+
+            .doughnut-chart-container { flex-direction: column; }
+            .chart-canvas-wrapper { height: 120px; width: 120px; min-width: 120px; }
+            .chart-legend ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .chart-legend li { margin-bottom: 5px; }
+        }
+
+        /* Even Smaller Phones */
+        @media (max-width: 480px) {
+            .main-content { padding: 10px; padding-top: calc(var(--header-height-mobile) + 10px); }
+            .sidebar-toggle { top: 10px; left: 10px; padding: 8px 12px; font-size: 18px; }
+            .page-header { padding: 8px 10px; }
+            .header-icons { gap: 10px; }
+            .header-icons img { width: 30px; height: 30px; }
+            .widget-card { padding: 12px; margin-bottom: 12px; }
+            .widget-card .card-value { font-size: 20px; }
+            .summary-widget-text .card-value { font-size: 16px; }
+            .doughnut-chart-container { gap: 15px; }
+            .chart-canvas-wrapper { height: 100px; width: 100px; min-width: 100px; }
+            .chart-legend li { font-size: 11px; }
+        }
+
     </style>
 </head>
 <body>
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
     <div class="main-wrapper">
         <?php include 'sidebar.php'; ?>
 
-        <main class="main-content">
+        <main class="main-content" id="mainContent">
             <header class="page-header">
                 <h2>Dashboard</h2>
                  <div class="header-icons">
@@ -182,14 +319,11 @@ if ($other_total > 0) {
                 </div>
             </header>
 
-            <div class="row">
-                <!-- Row ini membutuhkan struktur grid dari framework seperti Bootstrap agar berfungsi -->
-                <!-- Jika tidak menggunakan Bootstrap, Anda perlu menambahkan CSS untuk .row dan .col-* -->
-                
+            <div class="dashboard-row">
                 <!-- Grafik Penjualan (Penuh) -->
-                <div class="col-lg-12" style="margin-bottom: 30px;">
+                <div class="col-12">
                     <div class="widget-card">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
                             <div>
                                 <h5 class="card-title">Grafik Penjualan</h5>
                                 <p class="card-value mb-0"><?php echo formatUang($total_pendapatan_grafik); ?></p>
@@ -201,7 +335,7 @@ if ($other_total > 0) {
                                 <a href="index.php?periode=Tahun" class="<?= (strtolower($periode) == 'tahun') ? 'active' : '' ?>">Tahun</a>
                             </div>
                         </div>
-                        <div style="height: 260px;">
+                        <div style="height: 260px; flex-grow: 1;">
                             <?php if (empty($sales_chart_data['values'])): ?>
                                 <div class="no-data-message"><p>Belum ada data penjualan untuk periode ini.</p></div>
                             <?php else: ?>
@@ -211,37 +345,35 @@ if ($other_total > 0) {
                     </div>
                 </div>
 
-                <!-- Kolom-kolom di bawahnya -->
-                <div style="display: flex; width: 100%; gap: 30px;">
-                    <div style="flex: 5;"> <!-- Lebar 5/12 -->
-                        <div class="widget-card">
-                            <h5 class="card-title">Penjualan Bulan Ini</h5>
-                            <p class="card-value"><?= formatUang($total_penjualan_bulan_ini) ?></p>
-                            <?php if (empty($top_products_data['values'])): ?>
-                                <div class="no-data-message" style="height: 100px;"><p>Belum ada data penjualan.</p></div>
-                            <?php else: ?>
-                            <div class="doughnut-chart-container">
-                                <div class="chart-canvas-wrapper">
-                                    <canvas id="topProductsChart"></canvas>
-                                </div>
-                                <div id="topProductsLegend" class="chart-legend">
-                                    <!-- Legend akan di-generate oleh JavaScript -->
-                                </div>
+                <!-- Kolom-kolom di bawahnya (menggunakan kelas responsif) -->
+                <div class="col-lg-5"> <!-- Lebar 5/12 -->
+                    <div class="widget-card">
+                        <h5 class="card-title">Penjualan Bulan Ini</h5>
+                        <p class="card-value"><?= formatUang($total_penjualan_bulan_ini) ?></p>
+                        <?php if (empty($top_products_data['values'])): ?>
+                            <div class="no-data-message" style="min-height: 100px;"><p>Belum ada data penjualan.</p></div>
+                        <?php else: ?>
+                        <div class="doughnut-chart-container">
+                            <div class="chart-canvas-wrapper">
+                                <canvas id="topProductsChart"></canvas>
                             </div>
-                            <?php endif; ?>
+                            <div id="topProductsLegend" class="chart-legend">
+                                <!-- Legend akan di-generate oleh JavaScript -->
+                            </div>
                         </div>
+                        <?php endif; ?>
                     </div>
-                    <div style="flex: 3;"> <!-- Lebar 3/12 -->
-                        <div class="widget-card summary-widget-text">
-                            <h5 class="card-title">Transaksi Hari Ini</h5>
-                            <p class="card-value"><?php echo number_format($jumlah_transaksi_hari_ini); ?></p>
-                        </div>
+                </div>
+                <div class="col-lg-3"> <!-- Lebar 3/12 -->
+                    <div class="widget-card summary-widget-text">
+                        <h5 class="card-title">Transaksi Hari Ini</h5>
+                        <p class="card-value"><?php echo number_format($jumlah_transaksi_hari_ini); ?></p>
                     </div>
-                    <div style="flex: 4;"> <!-- Lebar 4/12 -->
-                        <div class="widget-card summary-widget-text">
-                             <h5 class="card-title">Penjualan (Semua)</h5>
-                             <p class="card-value"><?php echo formatUang($total_penjualan_semua); ?></p>
-                        </div>
+                </div>
+                <div class="col-lg-4"> <!-- Lebar 4/12 -->
+                    <div class="widget-card summary-widget-text">
+                         <h5 class="card-title">Penjualan (Semua)</h5>
+                         <p class="card-value"><?php echo formatUang($total_penjualan_semua); ?></p>
                     </div>
                 </div>
             </div>
@@ -251,6 +383,26 @@ if ($other_total > 0) {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('expanded'); // Optional: adjust main content if sidebar opens
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            if (window.innerWidth <= 768 && sidebar.classList.contains('active')) {
+                if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                    mainContent.classList.remove('expanded');
+                }
+            }
+        });
+
+
         // 1. Line Chart Penjualan
         const salesChartCanvas = document.getElementById('salesChart');
         if (salesChartCanvas) {
@@ -267,7 +419,7 @@ if ($other_total > 0) {
                         backgroundColor: 'rgba(67, 97, 238, 0.1)',
                         borderWidth: 2,
                         fill: true,
-                        tension: 0.4, 
+                        tension: 0.4,
                         pointRadius: 2,
                     }]
                 },

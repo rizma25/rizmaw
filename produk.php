@@ -1,20 +1,8 @@
 <?php
-// session_start() tetap diperlukan untuk menangani notifikasi (flash messages)
 session_start();
-
-// -- BLOK LOGIN DAN ROLE CHECK DIHAPUS --
-// if (!isset($_SESSION['login_status']) || $_SESSION['login_status'] !== true) {
-//     header("Location: login.php");
-//     exit;
-// }
-// if ($_SESSION['user_role'] !== 'admin') {
-//     die("AKSES DITOLAK: Halaman ini hanya untuk Admin.");
-// }
-// -----------------------------------------
 
 require_once 'koneksi.php'; 
 
-// Menetapkan halaman saat ini agar class 'active' bisa diterapkan di sidebar.php
 $currentPage = 'produk';
 
 $edit_request_id = null;
@@ -22,7 +10,6 @@ if (isset($_GET['action']) && $_GET['action'] == 'edit' && isset($_GET['id'])) {
     $edit_request_id = (int)$_GET['id'];
 }
 
-// Mengambil data kategori untuk dropdown
 $kategori_options = [];
 $query_kategori = "SELECT kategori_id, kategori_name FROM kategori WHERE kategori_status = 1 ORDER BY kategori_name ASC";
 $result_kategori = mysqli_query($koneksi, $query_kategori);
@@ -36,12 +23,10 @@ if ($result_kategori) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produk - Stokku</title>
-    <!-- Font dan Ikon disamakan -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Menggunakan CSS yang sama dengan index.php + style khusus halaman ini -->
     <style>
         :root { 
             --primary-blue: #4361ee; --light-grey-bg: #f7f8fc; --white: #ffffff; 
@@ -52,23 +37,50 @@ if ($result_kategori) {
         body { font-family: 'Poppins', sans-serif; background-color: var(--light-grey-bg); color: var(--dark-text); font-size: 14px; margin: 0; }
         .main-wrapper { display: flex; }
         
-        /* Style Sidebar dari index.php */
-        .sidebar { width: var(--sidebar-width); background-color: var(--white); padding: 25px; height: 100vh; position: fixed; left: 0; top: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--white);
+            padding: 25px;
+            height: 100vh;
+            position: fixed; 
+            left: 0;
+            top: 0;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05); /* Tambahkan shadow ringan */
+        }
+        .sidebar-inner {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .sidebar-nav-wrapper {
+            flex-grow: 1;
+            overflow-y: auto; /* Agar menu bisa discroll jika terlalu panjang */
+        }
         .sidebar-header { display: flex; align-items: center; margin-bottom: 40px; padding-left: 10px; text-decoration: none; }
         .sidebar-header .sidebar-logo { height: 30px; }
         .sidebar-menu-title { font-size: 12px; color: var(--light-text); text-transform: uppercase; font-weight: 500; margin: 20px 0 10px 10px; }
         .sidebar-nav { list-style: none; padding: 0; margin: 0; }
-        .main-menu-wrapper { flex-grow: 1; } 
         .sidebar-nav li a { display: flex; align-items: center; padding: 12px 15px; color: var(--light-text); text-decoration: none; border-radius: 8px; margin-bottom: 5px; font-weight: 500; transition: all 0.2s ease; }
         .sidebar-nav li a i { margin-right: 15px; width: 20px; text-align: center; font-size: 16px; }
         .sidebar-nav li a.active, .sidebar-nav li a:hover { background-color: var(--primary-blue); color: var(--white); }
-        .logout-link { margin-top: auto; }
-        .logout-link a { margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem; }
+        .sidebar-footer { margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 20px; } /* Gunakan margin-top: auto */
 
-        /* Style Main Content dari index.php */
-        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 30px; }
+        /* Main Content Styles */
+        .main-content { 
+            margin-left: var(--sidebar-width); 
+            width: calc(100% - var(--sidebar-width)); 
+            padding: 30px; 
+            transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out; 
+            min-height: 100vh; /* Pastikan main content minimal setinggi viewport */
+        }
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-        .page-header h2 { font-size: 24px; font-weight: 600; }
+        .page-header h2 { font-size: 24px; font-weight: 600; margin: 0; } /* Tambahkan margin:0 */
         
         /* CSS Khusus Halaman Produk */
         .table { background-color: #fff; }
@@ -77,19 +89,163 @@ if ($result_kategori) {
         .no-image-icon { font-size: 30px; color: #ccc; text-align: center; width: 60px; height: 60px; line-height: 60px; background-color: #f8f9fa; border-radius: 5px;}
         .header-actions {
             display: flex;
-            gap: 10px; /* Jarak antar tombol */
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* --- Responsive Adjustments --- */
+
+        .navbar-toggler {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1001; 
+            background-color: var(--primary-blue);
+            border: none;
+            color: var(--white);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .navbar-toggler:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .sidebar-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        body.overflow-hidden {
+            overflow: hidden;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                width: 260px;
+                box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+            }
+
+            .sidebar.show {
+                transform: translateX(0%);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding-top: 70px; /* Tambahan padding agar konten tidak tertutup toggler */
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 0; /* Sesuaikan atau hapus padding jika tidak diperlukan */
+                padding-right: 0;
+                margin-top: 10px; /* Beri sedikit ruang dari toggler */
+            }
+            .page-header h2 {
+                margin-bottom: 15px;
+                width: 100%; /* Pastikan judul mengambil lebar penuh */
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+                margin-top: 10px;
+            }
+            .header-actions .btn {
+                flex-grow: 1;
+                margin-bottom: 5px;
+            }
+
+            .table th, .table td {
+                padding: 0.75rem 0.5rem;
+                font-size: 13px;
+            }
+            .product-image, .no-image-icon {
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                font-size: 25px;
+            }
+            .action-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .action-buttons .btn {
+                width: auto;
+                padding: .25rem .5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { font-size: 13px; }
+            .page-header h2 { font-size: 22px; }
+            .header-actions .btn {
+                padding: .4rem .8rem;
+                font-size: 13px;
+            }
+            /* Sesuaikan padding main-content di tablet agar tidak terlalu lebar */
+            .main-content {
+                padding: 20px;
+                padding-top: 70px; /* Pertahankan padding untuk toggler */
+            }
+        }
+        @media (max-width: 480px) {
+            .page-header h2 { font-size: 18px; }
+            /* Sesuaikan padding main-content di mobile agar tidak terlalu lebar */
+            .main-content {
+                padding: 15px;
+                padding-top: 65px; /* Sedikit kurang dari tablet */
+            }
+            .navbar-toggler {
+                padding: 6px 10px;
+                font-size: 16px;
+                top: 10px;
+                left: 10px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="main-wrapper">
-        <?php include 'sidebar.php'; ?>
+        <button class="navbar-toggler" id="sidebarToggle" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
 
-        <main class="main-content">
+        <?php include 'sidebar.php'; // Pastikan file sidebar.php ada dan berisi struktur sidebar ?>
+        <!-- Overlay untuk menutup sidebar saat di mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="main-content" id="mainContent">
             <header class="page-header">
                 <h2>Manajemen Produk</h2>
                 <div class="header-actions">
-                    <!-- Target modal diubah menjadi #modalScraping -->
                     <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalScraping">
                         <i class="fas fa-search"></i> Scraping Data
                     </button>
@@ -100,7 +256,6 @@ if ($result_kategori) {
             </header>
 
             <?php
-            // Menampilkan notifikasi sukses atau error
             if (isset($_SESSION['success'])) { echo "<div class='alert alert-success alert-dismissible fade show'>" . $_SESSION['success'] . "<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>"; unset($_SESSION['success']); }
             if (isset($_SESSION['error'])) { echo "<div class='alert alert-danger alert-dismissible fade show'>" . $_SESSION['error'] . "<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>"; unset($_SESSION['error']); }
             ?>
@@ -332,7 +487,7 @@ if ($result_kategori) {
 
                 var imgPreview = modal.querySelector('#edit_gambar_preview');
                 var noImageDiv = modal.querySelector('#edit_no_image');
-                if (gambar) {
+                if (gambar && gambar !== 'null' && gambar !== '') { /* Cek juga jika kosong string */
                     imgPreview.src = 'uploads/' + gambar;
                     imgPreview.style.display = 'block';
                     noImageDiv.style.display = 'none';
@@ -350,6 +505,57 @@ if ($result_kategori) {
             if (editButton) {
                 editButton.click();
             }
+        }
+
+        // JavaScript untuk Toggling Sidebar
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            sidebarOverlay.classList.add('show');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        if (sidebarToggle && sidebar && sidebarOverlay) {
+            sidebarToggle.addEventListener('click', function(event) {
+                event.stopPropagation();
+                if (sidebar.classList.contains('show')) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            });
+
+            sidebarOverlay.addEventListener('click', function() {
+                closeSidebar();
+            });
+
+            const navLinks = sidebar.querySelectorAll('.sidebar-nav li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    // Close sidebar only if it's currently open AND on a small screen
+                    if (window.innerWidth <= 992 && sidebar.classList.contains('show')) {
+                        closeSidebar();
+                    }
+                });
+            });
+
+            window.addEventListener('resize', function() {
+                // If resized to desktop, ensure sidebar is visible and mobile classes are removed
+                if (window.innerWidth > 992) {
+                    sidebar.classList.remove('show');
+                    sidebarOverlay.classList.remove('show');
+                    document.body.classList.remove('overflow-hidden');
+                }
+            });
         }
     });
     </script>

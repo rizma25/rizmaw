@@ -93,7 +93,8 @@ if($result_supplier){
         *, *::before, *::after { box-sizing: border-box; }
         body { font-family: 'Poppins', sans-serif; background-color: var(--light-grey-bg); color: var(--dark-text); font-size: 14px; margin: 0; }
         .main-wrapper { display: flex; }
-        .sidebar { width: var(--sidebar-width); background-color: var(--white); padding: 25px; height: 100vh; position: fixed; left: 0; top: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        /* Sidebar */
+        .sidebar { width: var(--sidebar-width); background-color: var(--white); padding: 25px; height: 100vh; position: fixed; left: 0; top: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; z-index: 100; /* Added for mobile */ }
         .sidebar-header { display: flex; align-items: center; margin-bottom: 40px; padding-left: 10px; text-decoration: none; }
         .sidebar-header .sidebar-logo { height: 30px; }
         .sidebar-menu-title { font-size: 12px; color: var(--light-text); text-transform: uppercase; font-weight: 500; margin: 20px 0 10px 10px; }
@@ -104,9 +105,15 @@ if($result_supplier){
         .sidebar-nav li a.active, .sidebar-nav li a:hover { background-color: var(--primary-blue); color: var(--white); }
         .logout-link { margin-top: auto; }
         .logout-link a { margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem; }
-        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 30px; }
+
+        /* Main Content */
+        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 30px; transition: margin-left 0.3s ease; /* Added for mobile */ }
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
         .page-header h2 { font-size: 24px; font-weight: 600; }
+
+        /* Mobile specific header elements */
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; color: var(--dark-text); }
+        
         .table { background-color: #fff; font-size: 0.875rem; }
         .table th, .table td { padding: 0.8rem 0.75rem; vertical-align: middle; }
         .table th { font-weight: 600; }
@@ -119,9 +126,105 @@ if($result_supplier){
             position: absolute; width: 100%; max-height: 200px; overflow-y: auto; 
             border: 1px solid #ddd; background-color: white; z-index: 1056; 
             border-radius: 0 0 5px 5px; left: 0; top: 100%; 
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1); /* Added shadow for better visibility */
         }
         .search-result-item { padding: 10px; cursor: pointer; }
         .search-result-item:hover { background-color: #f0f0f0; }
+
+        /* Custom Styles for Responsive Table */
+        .table-responsive-stack .table {
+            width: 100%;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+        .table-responsive-stack th,
+        .table-responsive-stack td {
+            min-width: 120px; /* Adjust as needed for better readability */
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -250px; /* Hide sidebar by default */
+                transition: left 0.3s ease;
+            }
+            .sidebar.active {
+                left: 0; /* Show sidebar when active */
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 15px; /* Adjust padding for smaller screens */
+            }
+            .page-header {
+                flex-wrap: wrap; /* Allow header items to wrap */
+                justify-content: space-between; /* Keep space between h2 and button */
+                margin-bottom: 20px;
+                padding-top: 50px; /* Add space for menu toggle */
+            }
+            .page-header h2 {
+                font-size: 22px;
+                margin-bottom: 0; /* Adjust margin */
+            }
+            .page-header .btn {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+            .menu-toggle {
+                display: block; /* Show menu toggle button */
+                position: absolute;
+                left: 15px;
+                top: 15px; /* Adjust top position */
+                z-index: 101; /* Above sidebar */
+            }
+
+            .table-responsive-stack .table {
+                font-size: 0.75rem; /* Smaller font size for table on mobile */
+            }
+            .table-responsive-stack th,
+            .table-responsive-stack td {
+                padding: 0.6rem 0.5rem; /* Adjust padding */
+                min-width: 100px; /* Further reduce min-width for table columns */
+            }
+            .btn-opname {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.4rem;
+            }
+            .status-badge {
+                padding: 3px 8px;
+                font-size: 0.65rem;
+            }
+
+            /* Modal adjustments for small screens */
+            .modal-dialog {
+                margin: 0.5rem;
+            }
+            .modal-content {
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h2 {
+                font-size: 20px;
+            }
+            .page-header .btn {
+                font-size: 0.8rem;
+                padding: 7px 10px;
+            }
+            .menu-toggle {
+                font-size: 22px;
+            }
+            .table-responsive-stack th,
+            .table-responsive-stack td {
+                min-width: 80px; /* Even smaller min-width for very small screens */
+            }
+            .modal-header .btn-close {
+                font-size: 0.9rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -130,6 +233,7 @@ if($result_supplier){
 
         <main class="main-content">
             <header class="page-header">
+                <i class="fas fa-bars menu-toggle" id="menu-toggle"></i> <!-- Added menu toggle for mobile -->
                 <h2>Laporan Inventory</h2>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#barangMasukModal"><i class="fas fa-plus"></i> Barang Masuk</button>
             </header>
@@ -141,7 +245,7 @@ if($result_supplier){
             
             <div class="card shadow-sm border-0">
                 <div class="card-body">
-                    <div class="table-responsive">
+                    <div class="table-responsive table-responsive-stack"> <!-- Added custom class -->
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
                                 <tr>
@@ -301,6 +405,22 @@ if($result_supplier){
             const hiddenIdInput = $('#selected-product-id');
             const stokMasukForm = $('#formBarangMasuk');
             
+            // Mobile sidebar toggle functionality
+            const menuToggle = $('#menu-toggle');
+            const sidebar = $('.sidebar');
+            if (menuToggle.length && sidebar.length) {
+                menuToggle.on('click', function() {
+                    sidebar.toggleClass('active');
+                });
+                // Close sidebar when clicking outside on mobile
+                $(document).on('click', function(e) {
+                    if ($(window).width() <= 992 && !sidebar.is(e.target) && sidebar.has(e.target).length === 0 && !menuToggle.is(e.target) && sidebar.hasClass('active')) {
+                        sidebar.removeClass('active');
+                    }
+                });
+            }
+
+
             searchInput.on('keyup', function() {
                 const searchTerm = $(this).val().toLowerCase();
                 resultsContainer.html('').addClass('d-none'); hiddenIdInput.val('');

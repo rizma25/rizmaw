@@ -62,7 +62,7 @@ $products_json = json_encode($products_from_db);
         .main-wrapper { display: flex; }
         
         /* Style Sidebar */
-        .sidebar { width: var(--sidebar-width); background-color: var(--white); padding: 25px; height: 100vh; position: fixed; left: 0; top: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .sidebar { width: var(--sidebar-width); background-color: var(--white); padding: 25px; height: 100vh; position: fixed; left: 0; top: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; z-index: 100; }
         .sidebar-header { display: flex; align-items: center; margin-bottom: 40px; padding-left: 10px; text-decoration: none; }
         .sidebar-header .sidebar-logo { height: 30px; }
         .sidebar-menu-title { font-size: 12px; color: var(--light-text); text-transform: uppercase; font-weight: 500; margin: 20px 0 10px 10px; }
@@ -74,11 +74,14 @@ $products_json = json_encode($products_from_db);
         .sidebar-logout { margin-top: auto; }
 
         /* Style Main Content */
-        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 30px; }
+        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 30px; transition: margin-left 0.3s ease; }
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
         .page-header h2 { font-size: 24px; font-weight: 600; }
         .header-icons { display: flex; align-items: center; gap: 25px; }
         .header-icons img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+
+        /* Mobile specific header elements */
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; color: var(--dark-text); }
 
         /* Style Khusus Halaman POS */
         .pos-container { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; height: calc(100vh - 120px); }
@@ -131,6 +134,144 @@ $products_json = json_encode($products_from_db);
         .payment-input-group input { width: 100%; padding: 12px; font-size: 20px; border-radius: 6px; border: 1px solid var(--border-color); text-align: right; }
         .payment-change-display { text-align: right; font-size: 18px; }
         .payment-change-display span { font-weight: 600; color: #16a34a; }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -250px; /* Hide sidebar by default */
+                transition: left 0.3s ease;
+            }
+            .sidebar.active {
+                left: 0; /* Show sidebar when active */
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 15px; /* Adjust padding for smaller screens */
+            }
+            .page-header {
+                flex-wrap: wrap; /* Allow header items to wrap */
+                justify-content: center; /* Center header items */
+                margin-bottom: 20px;
+            }
+            .page-header h2 {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            .menu-toggle {
+                display: block; /* Show menu toggle button */
+                position: absolute;
+                left: 15px;
+                top: 30px;
+                z-index: 101; /* Above sidebar */
+            }
+
+            .pos-container {
+                grid-template-columns: 1fr; /* Stack product list and cart vertically */
+                height: auto; /* Allow height to adjust */
+                gap: 20px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* Smaller cards on mobile */
+                gap: 15px;
+                padding: 0;
+                margin: 0;
+            }
+            .pos-product-card img {
+                height: 100px; /* Smaller image height */
+            }
+            .cart-section {
+                padding: 20px;
+                /* REMOVED: order: -1; */ /* This was placing cart on top. Remove it. */
+                border-radius: 12px;
+            }
+            .cart-section h4 {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            .cart-item {
+                padding: 12px;
+                margin-bottom: 10px;
+            }
+            .cart-total {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            .summary-buttons button {
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            .modal-content {
+                width: 90%; /* Make modal wider on small screens */
+                max-width: 380px; /* Limit max width */
+                padding: 20px;
+            }
+            .payment-input-group input {
+                padding: 10px;
+                font-size: 18px;
+            }
+            .payment-change-display {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding-top: 40px; /* Make space for the menu toggle */
+            }
+            .page-header h2 {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+            .header-icons {
+                gap: 15px;
+            }
+            .header-icons img {
+                width: 35px;
+                height: 35px;
+            }
+            .product-search input {
+                padding: 10px 15px 10px 40px;
+                font-size: 14px;
+            }
+            .product-search i {
+                font-size: 16px;
+                left: 12px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* Even smaller cards */
+                gap: 10px;
+            }
+            .pos-product-card img {
+                height: 80px;
+            }
+            .pos-product-card h6 {
+                font-size: 13px;
+            }
+            .pos-product-card .price {
+                font-size: 13px;
+            }
+            .pos-product-card .stock {
+                font-size: 11px;
+            }
+            .cart-item img {
+                width: 40px;
+                height: 40px;
+            }
+            .cart-item-name {
+                font-size: 14px;
+            }
+            .cart-item-price {
+                font-size: 12px;
+            }
+            .qty-btn {
+                font-size: 18px;
+                width: 22px;
+                height: 22px;
+            }
+        }
     </style>
     <style media="print">
         body * { visibility: hidden; }
@@ -145,6 +286,7 @@ $products_json = json_encode($products_from_db);
         
         <main class="main-content">
              <header class="page-header">
+                <i class="fas fa-bars menu-toggle" id="menu-toggle"></i> <!-- Added menu toggle for mobile -->
                 <h2>Point of Sale</h2>
                 <div class="header-icons">
                     <i class="fas fa-bell"></i>
@@ -218,7 +360,22 @@ $products_json = json_encode($products_from_db);
         const processPaymentBtn = document.getElementById('process-payment-btn');
         const receiptModal = document.getElementById('receipt-modal');
         const receiptModalContent = document.getElementById('receipt-modal-content');
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
         
+        // Mobile sidebar toggle
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 992 && !sidebar.contains(e.target) && !menuToggle.contains(e.target) && sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        }
+
         const formatRupiah = (number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
 
         const renderProducts = (filteredProducts) => {
